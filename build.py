@@ -80,6 +80,18 @@ with open(tmp, "w", encoding="utf-8") as fh:
     fh.write(";\n")
 os.replace(tmp, out)
 
+# 快取破壞：把 index.html 的 ?v=N 換成檔案最新 mtime（Chrome 對 file:// 也會吃快取）
+import glob
+idx = os.path.join(HERE, "index.html")
+if os.path.exists(idx):
+    files = glob.glob(os.path.join(HERE, "js", "*.js")) + [os.path.join(HERE, "assets", "style.css")]
+    ver = str(int(max(os.path.getmtime(f) for f in files if os.path.exists(f))))
+    html = open(idx, encoding="utf-8").read()
+    html2 = re.sub(r"\?v=\d+", "?v=" + ver, html)
+    if html2 != html:
+        open(idx, "w", encoding="utf-8").write(html2)
+    print("cache-bust version:", ver)
+
 print("sections: %d | quiz: %d | cards: %d | bytes: %d"
       % (len(SECTIONS), len(Q), len(CARDS_OUT), os.path.getsize(out)))
 if problems:

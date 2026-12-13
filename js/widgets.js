@@ -310,7 +310,7 @@ window.CE = window.CE || {};
         var p = blackbodyXY(tt[0]);
         if (!p) return;
         plot.dot(p[0], p[1], { r: 2.8, color: '#222', stroke: '#fff' });
-        plot.label(p[0], p[1], tt[0] + 'K', { dx: tt[1], dy: tt[2],
+        plot.label(p[0], p[1], tt[0] + 'K', { dx: tt[1], dy: tt[2], halo: true,
           font: '11px ui-monospace,monospace', color: '#111' });
       });
 
@@ -321,15 +321,15 @@ window.CE = window.CE || {};
       [['R', 0.64, 0.33, 8, 14], ['G', 0.30, 0.60, 7, -10], ['B', 0.15, 0.06, 7, -10]]
         .forEach(function (v) {
           plot.dot(v[1], v[2], { r: 4.5, color: '#fff', stroke: '#111' });
-          plot.label(v[1], v[2], v[0], { dx: v[3], dy: v[4], color: '#111',
+          plot.label(v[1], v[2], v[0], { dx: v[3], dy: v[4], color: '#111', halo: true,
             font: 'bold 13px ui-sans-serif, system-ui' });
         });
 
       /* --- 白點 --- */
       plot.dot(0.3127, 0.3290, { r: 4.5, color: '#fff', stroke: '#222' });
-      plot.label(0.3127, 0.3290, 'D65', { dx: 8, dy: 12, color: '#111', font: '11px ui-sans-serif' });
+      plot.label(0.3127, 0.3290, 'D65', { dx: 8, dy: 12, color: '#111', halo: true, font: '11px ui-sans-serif' });
       plot.dot(1 / 3, 1 / 3, { r: 3.6, color: '#fff', stroke: '#222' });
-      plot.label(1 / 3, 1 / 3, 'E', { dx: -13, dy: -10, color: '#111', font: '11px ui-sans-serif' });
+      plot.label(1 / 3, 1 / 3, 'E', { dx: -13, dy: -10, color: '#111', halo: true, font: '11px ui-sans-serif' });
 
       /* --- 標記 --- */
       if (marker) {
@@ -345,7 +345,7 @@ window.CE = window.CE || {};
         ctx.stroke();
         ctx.restore();
         plot.label(marker[0], marker[1], ' (' + marker[0].toFixed(3) + ', ' + marker[1].toFixed(3) + ')',
-          { dx: 7, dy: -12, color: '#b3141c', font: '11px ui-monospace,monospace' });
+          { dx: 7, dy: -12, color: '#b3141c', halo: true, font: '11px ui-monospace,monospace' });
       }
 
       /* 軸標題 */
@@ -388,7 +388,7 @@ window.CE = window.CE || {};
     var note = CE.el('div', 'labnote', '');
     host.appendChild(note);
 
-    var state = { mode: 'mono555' };
+    var state = { mode: 'bb2856' };
     var MODES = [
       ['mono555', '555 nm 單色光'],
       ['mono450', '450 nm 單色光'],
@@ -426,31 +426,54 @@ window.CE = window.CE || {};
       plot.background();
       plot.grid({ stepx: 50, stepy: 0.2 });
 
-      var spdPts = [], vPts = [];
+      var spdPts = [], vPts = [], maxP = 0;
       for (var l = 380; l <= 780; l += 2) {
-        spdPts.push([l, spd(l)]);
+        var P0 = spd(l);
+        if (P0 > maxP) maxP = P0;
+        spdPts.push([l, P0]);
         vPts.push([l, cmfY(l)]);
       }
-      plot.poly(vPts, { color: 'rgba(120,120,120,0.9)', width: 1.6, dash: [5, 4] });
+      var k = maxP > 0.92 ? 0.92 / maxP : 1;      /* 別讓曲線撞到頂端被切掉 */
+      spdPts = spdPts.map(function (q) { return [q[0], q[1] * k]; });
+      /* SPD 底下填色，讓單色光的窄峰也看得出來 */
+      var ctx2 = plot.ctx;
+      ctx2.save();
+      ctx2.beginPath();
+      ctx2.moveTo(plot.mx(380), plot.my(0));
+      spdPts.forEach(function (q) { ctx2.lineTo(plot.mx(q[0]), plot.my(q[1])); });
+      ctx2.lineTo(plot.mx(780), plot.my(0));
+      ctx2.closePath();
+      ctx2.fillStyle = 'rgba(224,27,36,0.22)';
+      ctx2.fill();
+      ctx2.restore();
+
+      plot.poly(vPts, { color: 'rgba(150,150,150,0.95)', width: 1.6, dash: [5, 4] });
       plot.poly(spdPts, { color: '#e01b24', width: 2.4 });
 
       var rad = 0, lum = 0;
-      for (var l2 = 380; l2 <= 780; l2 += 2) {
-        var P = spd(l2);
-        rad += P * 2;                    /* 相對單位（Δλ=2） */
-        lum += P * cmfY(l2) * 2 * 683;
-      }
+      /* 分母要算「全部輻射」：黑體有很多能量落在紅外，只算可見光會把效率高估 10 倍 */
+      for (var l2 = 300; l2 <= 2500; l2 += 2) rad += spd(l2) * 2;
+      for (var l3 = 380; l3 <= 780; l3 += 2) lum += spd(l3) * cmfY(l3) * 2 * 683;
       var eff = rad > 0 ? lum / rad : 0;
-      cRad.innerHTML = '<div class="k">輻射功率（相對）</div><div class="v">' + rad.toFixed(1) + '</div>';
-      cLum.innerHTML = '<div class="k">光通量 (lm / W)</div><div class="v">' + Math.round(lum) + '</div>';
+      cRad.innerHTML = '<div class="k">輻射功率（相對 W）</div><div class="v">' + rad.toFixed(1) + '</div>';
+      cLum.innerHTML = '<div class="k">光通量（相對 lm）</div><div class="v">' + Math.round(lum) + '</div>';
       cEff.innerHTML = '<div class="k">發光效率</div><div class="v">' + Math.round(eff) + ' lm/W</div>';
       note.innerHTML = '虛線是 \\(V(\\lambda)\\)（人眼明視覺敏感度，峰值在 555 nm）。' +
-        '紅線是光源的頻譜。**兩者重疊面積越大，同樣瓦數看起來越亮。**' +
-        '這正是「100 W 紅外光不如 1 W 綠光」的量化說法；任何光源的效率都不可能超過 683 lm/W。';
+        '紅線是光源的頻譜，<b>兩者重疊面積越大，同樣瓦數看起來越亮</b>。' +
+        '這正是「100 W 紅外光不如 1 W 綠光」的量化說法；任何光源的效率都不可能超過 683 lm/W。' +
+        '<br>圖只畫 <b>380–780 nm</b>，但黑體有大量能量落在紅外（看不到也不發光），' +
+        '所以 2856 K 的發光效率只有 20 lm/W 左右 —— 這就是白熾燈泡很耗電的原因。';
       CE.render.typeset(note);
 
       plot.label(560, 1, 'V(λ)', { color: '#777', font: '11px ui-sans-serif' });
-      plot.label(430, Math.max(0.5, spd(430)), 'SPD', { color: '#e01b24', font: '11px ui-sans-serif' });
+      plot.label(430, Math.min(0.8, Math.max(0.35, spd(430) * k)), 'SPD', { color: '#e01b24', halo: true, font: '11px ui-sans-serif' });
+      var pc = plot.ctx;
+      pc.save();
+      pc.fillStyle = CE.cssVar('--muted') || '#888';
+      pc.font = '11px ui-monospace,monospace';
+      pc.fillText('λ (nm)', plot.w - plot.pad.r - 42, plot.h - plot.pad.b + 20);
+      pc.fillText('V / 相對強度', plot.pad.l + 2, plot.pad.t - 2);
+      pc.restore();
     }
 
     CE.redraws = CE.redraws || [];

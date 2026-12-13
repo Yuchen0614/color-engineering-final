@@ -180,6 +180,9 @@ window.CE = window.CE || {};
       '<div class="hero">' +
       '<div class="eyebrow">1151 · COLOR ENGINEERING · 光電二合</div>' +
       '<h1>色彩工程學 · 期末衝刺站</h1>' +
+      '<div class="exambar">' +
+      '<b>期末考 12/15（二）13:20</b><span>筆試</span><span>帶計算機</span>' +
+      '<span>禁手機、禁講義</span><span>選擇題 ≥ 60%</span></div>' +
       '<p class="lede">把 CH1 光度學、CH2 色覺，到 CH3 的色彩體系、色度圖、Lab／ΔE、sRGB 全部整理成' +
       '<b>可以動手玩的形式</b>：xy 色度圖可點、ΔE 與 sRGB 可算、光度學可拖。<br>' +
       '目標很明確：<b>選擇題 60% 先拿穩，再把四種計算題吃下來。</b></p>' +

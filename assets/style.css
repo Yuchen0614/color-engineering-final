@@ -529,3 +529,8 @@ h3.exsub .cnt { margin-left: auto; font-size: 11.5px; font-weight: 700; color: v
   .unit{break-inside:avoid-page}
   body{background:#fff !important}
 }
+
+.exambar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:12.5px}
+.exambar b{background:var(--brand);color:#fff;padding:4px 11px;border-radius:999px;font-size:12.5px}
+.exambar span{border:1px solid var(--line-2);background:var(--panel);color:var(--fg-soft);
+  padding:4px 10px;border-radius:999px}

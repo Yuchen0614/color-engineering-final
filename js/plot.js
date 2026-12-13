@@ -372,10 +372,17 @@ window.CE = window.CE || {};
     var ctx = this.ctx;
     ctx.save();
     ctx.font = (opts.font || '11.5px ui-sans-serif, system-ui, sans-serif');
-    ctx.fillStyle = opts.color || CE.cssVar('--fg') || '#000';
+    var tx = this.mx(x) + (opts.dx || 0), ty = this.my(y) + (opts.dy || 0);
     ctx.textAlign = opts.align || 'left';
     ctx.textBaseline = opts.baseline || 'middle';
-    ctx.fillText(text, this.mx(x) + (opts.dx || 0), this.my(y) + (opts.dy || 0));
+    if (opts.halo) {                      /* 描一圈底色，讓標籤壓在彩色填色上仍可讀 */
+      ctx.strokeStyle = opts.haloColor || 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = 3.4;
+      ctx.lineJoin = 'round';
+      ctx.strokeText(text, tx, ty);
+    }
+    ctx.fillStyle = opts.color || CE.cssVar('--fg') || '#000';
+    ctx.fillText(text, tx, ty);
     ctx.restore();
     return this;
   };
