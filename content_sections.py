@@ -145,6 +145,12 @@ S.append({
          "這個 683 也是光通量積分的係數："},
         {"type": "div", "html":
          '<p>\\[\\Phi_v = 683\\int_{380}^{780}\\Phi_\\lambda(\\lambda)\\,V(\\lambda)\\,d\\lambda\\ \\ (\\mathrm{lm})\\]</p>'},
+        {"type": "key", "title": "明視覺 vs 暗視覺（兩個峰值都要記）", "html":
+         '<p>光度學的 <b>V(λ)</b> 是<b>明視覺（photopic）</b>曲線，峰值 <b>555 nm</b>；'
+         '暗視覺（scotopic）另有一條 <b>V′(λ)</b>，峰值往藍移到大約 <b>507 nm</b>（稱為 '
+         '<b>Purkinje shift</b>）。這就是為什麼入夜後「紅花看起來變黑、藍花反而亮」。'
+         '考試若問「暗視覺最敏感的波長」→ 507 nm，不是 555 nm。</p>'},
+
         {"type": "warn", "html":
          '<p><b>Wall-plug efficiency（插座效率）</b>才是把「輸入電功率」算進去（lm/W 的 W 是電功率）。'
          '燈泡瓦數 ≠ 亮度：10 W LED 可能比 60 W 白熾燈還亮。考題問「燈泡瓦數可直接判斷亮度嗎」→ 不行。</p>'},

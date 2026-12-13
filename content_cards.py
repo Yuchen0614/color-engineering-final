@@ -9,6 +9,7 @@ CARDS = [
     ("朗伯光源的兩個特徵", "\\(I(\\theta)=I_0\\cos\\theta\\)、\\(L\\) 各方向相同；\\(\\Phi=\\pi LA\\)", "s1"),
     ("朗伯光源照到平行面的照度", "\\(E_\\theta=E_0\\cos^4\\theta\\)（點光源是 cos³）", "s1"),
     ("明視覺峰值波長與 lm/W", "555 nm、683 lm/W（\\(V=1\\)）", "s1"),
+    ("明視覺與暗視覺的峰值波長", "明視覺 V(λ) 555 nm；暗視覺 V′(λ) 約 507 nm（Purkinje shift）", "s1"),
     ("Isotropic 與 Lambertian 差在哪？", "Isotropic：各方向 I 相同；Lambertian：各方向 L 相同", "s1"),
     ("積分球為什麼能量總光通量？", "球面上 \\(\\theta\\) 相依項抵消，\\(dE=L\\,dA/(4r^2)\\) 與角度無關", "s1"),
     ("三原色說 vs 對立色說 vs 階段說", "Young–Helmholtz（RGB 三受器）／Hering（R–G、Y–B、W–K）／初期三色、後期對立", "s2"),
