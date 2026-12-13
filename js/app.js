@@ -74,8 +74,8 @@ window.CE = window.CE || {};
   var NAV_GROUPS = [
     { title: '先看這個', ids: ['intro'] },
     { title: 'CH1 · 光與色覺', ids: ['s1', 's2'] },
-    { title: 'CH3 · 色彩理論與體系', ids: ['s3', 's4'] },
-    { title: 'CH3 · 色彩度量與再現', ids: ['s5', 's6', 's7', 's8'] },
+    { title: 'CH3 前半 · 理論與體系', ids: ['s3', 's4'] },
+    { title: 'CH3 後半 · 度量與再現', ids: ['s5', 's6', 's7', 's8'] },
     { title: '延伸', ids: ['s9'] },
     { title: '附錄', ids: ['apA', 'apB', 'apC'] }
   ];
