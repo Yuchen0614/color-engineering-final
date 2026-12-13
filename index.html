@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色彩工程學 · 期末衝刺站 | Color Engineering</title>
+<meta name="description" content="逢甲光電 1151 色彩工程學期末複習站：光度學、色覺、色彩體系、CIE 色度圖、Lab/ΔE、sRGB 與色彩再現。含 xy 色度圖實驗室、ΔE 計算器、110 題題庫與記憶卡。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f6f4f'/><circle cx='50' cy='50' r='26' fill='none' stroke='white' stroke-width='7'/></svg>">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="readbar" id="readbar"></div>
+
+<header class="topbar">
+  <button class="btn ghost mobmenu" id="mobmenu" aria-label="選單">☰</button>
+  <a class="brand" href="#/" style="text-decoration:none;color:inherit">
+    <span class="logo">◐</span>
+    <span>
+      <div class="name">色彩工程學 · 期末衝刺站</div>
+      <div class="sub">Color Engineering · 1151 光電二合</div>
+    </span>
+  </a>
+  <span class="spacer"></span>
+  <div class="actions">
+    <button class="btn" id="btn-quiz" title="開始測驗">✎ 測驗</button>
+    <button class="btn" id="btn-theme" title="切換深色／淺色">◐</button>
+    <svg class="ring" viewBox="0 0 40 40" id="ring" title="學習進度">
+      <circle class="bg" cx="20" cy="20" r="16"></circle>
+      <circle class="fg" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="100.5"
+              transform="rotate(-90 20 20)"></circle>
+      <text x="20" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor"
+            font-family="monospace" id="ringtxt">0%</text>
+    </svg>
+  </div>
+</header>
+
+<div class="shell with-toc" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="search">
+      <input type="search" id="q" placeholder="搜尋…（ΔE、色度、Munsell）" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="nav"></div>
+  </aside>
+
+  <main id="view" tabindex="-1"></main>
+
+  <aside class="toc" id="toc"></aside>
+</div>
+
+<div class="fab">
+  <button class="btn primary" id="fab-top" title="回到頂端">↑</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/store.js?v=1"></script>
+<script src="js/plot.js?v=1"></script>
+<script src="js/render.js?v=1"></script>
+<script src="js/widgets.js?v=1"></script>
+<script src="js/quiz.js?v=1"></script>
+<script src="js/cards.js?v=1"></script>
+<script src="js/pages.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
