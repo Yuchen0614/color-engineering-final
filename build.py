@@ -9,8 +9,19 @@ from content_sections import S as SA
 from content_sections_b import S as SB
 from content_quiz import Q
 from content_cards import CARDS
+from content_deep import DEEP
+from content_extras import EXTRAS
 
 SECTIONS = SA + SB
+
+# ── 把「深入解析」區塊接在每一節本文後面（deep copy，避免改到原始 list）
+import copy
+_secmap = {s["id"]: s for s in SECTIONS}
+for sid, blocks in DEEP.items():
+    assert sid in _secmap, "DEEP 的 section 不存在：%s" % sid
+    _secmap[sid]["blocks"].extend(copy.deepcopy(blocks))
+for sid in EXTRAS:
+    assert sid in _secmap, "EXTRAS 的 section 不存在：%s" % sid
 
 # 檢查：id 不重複、quiz 的 sec 都存在
 ids = [s["id"] for s in SECTIONS]
@@ -59,6 +70,28 @@ for q in Q:
             if ord(ch) < 32 and ch not in "\n":
                 problems.append((q["id"], key, "control char U+%04X" % ord(ch)))
 
+# 加強例題也要 lint（problem / steps / ans / tip）
+for sid, xs in EXTRAS.items():
+    for xi, x in enumerate(xs):
+        chunks = [("problem", x.get("problem", "")), ("ans", x.get("ans", "")), ("tip", x.get("tip", ""))]
+        for si, st in enumerate(x.get("steps", [])):
+            chunks.append(("step%d.h" % si, st.get("h", "")))
+            chunks.append(("step%d.b" % si, st.get("b", "")))
+        for key, v in chunks:
+            for ch in v:
+                if ord(ch) < 32 and ch not in "\n":
+                    problems.append(("%s/%d" % (sid, xi), key, "control char U+%04X" % ord(ch)))
+            if v.count("$") % 2:
+                problems.append(("%s/%d" % (sid, xi), key, "未成對的 $"))
+            _o = v.count("\\[") - v.count("\\\\[")
+            _c = v.count("\\]") - v.count("\\\\]")
+            if _o != _c:
+                problems.append(("%s/%d" % (sid, xi), key, "\\[ 與 \\] 數量不符"))
+            _o2 = v.count("\\(") - v.count("\\\\(")
+            _c2 = v.count("\\)") - v.count("\\\\)")
+            if _o2 != _c2:
+                problems.append(("%s/%d" % (sid, xi), key, "\\( 與 \\) 數量不符"))
+
 data = {
     "meta": {
         "title": "色彩工程學 · 期末衝刺",
@@ -69,6 +102,7 @@ data = {
     "sections": SECTIONS,
     "quiz": Q,
     "cards": CARDS_OUT,
+    "extras": EXTRAS,
 }
 
 out = os.path.join(HERE, "js", "data.js")
@@ -92,8 +126,9 @@ if os.path.exists(idx):
         open(idx, "w", encoding="utf-8").write(html2)
     print("cache-bust version:", ver)
 
-print("sections: %d | quiz: %d | cards: %d | bytes: %d"
-      % (len(SECTIONS), len(Q), len(CARDS_OUT), os.path.getsize(out)))
+print("sections: %d | quiz: %d | cards: %d | extras: %d | bytes: %d"
+      % (len(SECTIONS), len(Q), len(CARDS_OUT),
+         sum(len(v) for v in EXTRAS.values()), os.path.getsize(out)))
 if problems:
     print("!! 警告 %d 筆：" % len(problems))
     for p in problems[:20]:

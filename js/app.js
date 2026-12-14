@@ -141,7 +141,7 @@ window.CE = window.CE || {};
     var shell = CE.$('#shell');
     if (!sec) { location.hash = '#/'; return; }
     CE.redraws = [];
-    var ctx = CE.render.renderSection(view, sec, null);
+    var ctx = CE.render.renderSection(view, sec, (DATA.extras || {})[sec.id] || null);
     shell.classList.add('with-toc');
     buildTOC(ctx);
     markActive();
