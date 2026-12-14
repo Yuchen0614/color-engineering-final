@@ -311,6 +311,15 @@ li { margin: 4px 0; }
 .tip { margin-top: 10px; padding: 9px 12px; border-radius: var(--r-sm); font-size: 13.5px;
   background: var(--brand-soft); border-left: 3px solid var(--brand); color: var(--fg-soft); }
 
+/* ---------- inline SVG figures ---------- */
+.fig { margin: 18px 0 14px; padding: 12px 14px 10px; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--panel-2); }
+.fig svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.fig svg text { font-family: var(--sans); }
+.fig figcaption { margin-top: 9px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+html[data-theme="dark"] .fig { background: #10141d; }
+@media print { .fig { break-inside: avoid; } }
+
 /* ---------- widgets ---------- */
 .wid { margin: 20px 0; border: 1px solid var(--line); border-radius: var(--r-lg);
   background: var(--panel); box-shadow: var(--sh-2); overflow: hidden; }

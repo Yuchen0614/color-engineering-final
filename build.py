@@ -11,15 +11,17 @@ from content_quiz import Q
 from content_cards import CARDS
 from content_deep import DEEP
 from content_extras import EXTRAS
+from content_figs import FIGS
 
 SECTIONS = SA + SB
 
-# ── 把「深入解析」區塊接在每一節本文後面（deep copy，避免改到原始 list）
+# ── 把「深入解析」與「圖解」區塊接在每一節本文後面（deep copy，避免改到原始 list）
 import copy
 _secmap = {s["id"]: s for s in SECTIONS}
-for sid, blocks in DEEP.items():
-    assert sid in _secmap, "DEEP 的 section 不存在：%s" % sid
-    _secmap[sid]["blocks"].extend(copy.deepcopy(blocks))
+for _mod, _name in ((DEEP, "DEEP"), (FIGS, "FIGS")):
+    for sid, blocks in _mod.items():
+        assert sid in _secmap, "%s 的 section 不存在：%s" % (_name, sid)
+        _secmap[sid]["blocks"].extend(copy.deepcopy(blocks))
 for sid in EXTRAS:
     assert sid in _secmap, "EXTRAS 的 section 不存在：%s" % sid
 

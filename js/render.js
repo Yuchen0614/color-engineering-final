@@ -53,6 +53,11 @@ window.CE = window.CE || {};
       w.innerHTML = '<table><tbody>' + (b.html || '').replace(/<\/?tbody>/g, '') + '</tbody></table>';
       return w;
     }
+    if (t === 'fig') {
+      var fg = CE.el('figure', 'fig');
+      fg.innerHTML = (b.html || '') + (b.cap ? '<figcaption>' + b.cap + '</figcaption>' : '');
+      return fg;
+    }
     if (t === 'p') return CE.el('p', null, b.html || '');
     if (t === 'list') return CE.el('div', 'lst', b.html || '');
     if (t === 'note') return CE.el('p', 'note', b.html || '');
